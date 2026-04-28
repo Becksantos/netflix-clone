@@ -1,0 +1,291 @@
+/* Variáveis de cores para dark mode */
+:root {
+    --bg-primary: #141414;
+    --bg-secondary: #222;
+    --text-primary: #fff;
+    --text-secondary: rgb(145, 144, 144);
+    --text-hover: #ffffff;
+    --button-border: rgba(198, 192, 192, 0.979);
+    --button-border-hover: rgb(200, 145, 145);
+}
+
+/* Variáveis de cores para light mode */
+html[data-theme="light"] {
+    --bg-primary: #f5f5f5;
+    --bg-secondary: #e8e8e8;
+    --text-primary: #1a1a1a;
+    --text-secondary: #666;
+    --text-hover: #000;
+    --button-border: #333;
+    --button-border-hover: #000;
+}
+
+body {
+    background: var(--bg-primary);
+    /* Define a cor de fundo da página */
+    color: var(--text-primary);
+    /* Define a cor do texto principal */
+    margin: 0;
+    /* Remove a margem padrão do body */
+    min-height: 100vh;
+    /* Garante que o body ocupe pelo menos toda a altura da tela */
+    transition: background-color 0.3s, color 0.3s;
+    /* Transição suave ao mudar de tema */
+    font-family: 'Times New Roman', Times, serif;
+}
+
+main {
+    display: flex;
+    /* Usa flexbox para layout */
+    flex-direction: column;
+    /* Organiza os elementos em coluna */
+    align-items: center;
+    /* Centraliza os itens horizontalmente */
+    justify-content: center;
+    /* Centraliza os itens verticalmente */
+    min-height: 100vh;
+    /* Garante altura mínima de 100% da tela */
+}
+
+h1 {
+    font-size: 2.8rem;
+    /* Define o tamanho da fonte do título */
+    font-weight: bold;
+    /* Deixa o texto em negrito */
+    margin-bottom: 2rem;
+    /* Espaço abaixo do título */
+    letter-spacing: 1px;
+    /* Espaçamento entre letras */
+}
+
+section[aria-label="Perfis de usuário"] {
+    width: 100%;
+    /* Ocupa toda a largura disponível */
+    max-width: 600px;
+    /* Limita a largura máxima */
+    display: flex;
+    /* Usa flexbox */
+    flex-direction: column;
+    /* Organiza em coluna */
+    align-items: center;
+    /* Centraliza horizontalmente */
+    justify-content: center;
+    /* Centraliza verticalmente */
+}
+
+ul {
+    list-style: none;
+    /* Remove o marcador padrão da lista */
+    padding: 0;
+    /* Remove padding padrão */
+    margin: 0;
+    /* Remove margem padrão */
+}
+
+ol.profiles {
+    list-style: none;
+    /* Remove a numeração padrão da lista ordenada */
+    padding: 0;
+    /* Remove padding padrão */
+    margin: 0;
+    /* Remove margem padrão */
+    display: flex;
+    /* Usa flexbox para os perfis */
+    gap: 1rem;
+    /* Espaço entre os perfis */
+}
+
+li {
+    list-style: none;
+    /* Remove o marcador dos itens */
+}
+
+ol.profiles li {
+    display: flex;
+    /* Usa flexbox para os perfis */
+    gap: 1rem;
+    /* Espaço entre os perfis */
+}
+
+.profile {
+    text-decoration: none;
+    /* Remove sublinhado dos links */
+    color: var(--text-primary);
+    /* Cor do texto dos links */
+    transition: transform 0.2s, box-shadow 0.2s;
+    /* Suaviza animações de transformação e sombra */
+}
+
+figure {
+    margin: 0;
+    /* Remove margem padrão */
+    display: flex;
+    /* Usa flexbox */
+    flex-direction: column;
+    /* Organiza em coluna */
+    align-items: center;
+    /* Centraliza itens */
+}
+
+img {
+    width: 170px;
+    /* Largura fixa da imagem */
+    height: 170px;
+    /* Altura fixa da imagem */
+    border-radius: 8px;
+    /* Bordas arredondadas */
+    object-fit: cover;
+    /* Mantém proporção da imagem */
+    margin-bottom: 0.5rem;
+    /* Espaço abaixo da imagem */
+    background: var(--bg-secondary);
+    /* Cor de fundo da imagem */
+    display: block;
+    /* Exibe como bloco */
+}
+
+img:hover {
+    border: 2px solid var(--text-primary);
+    /* Borda inicial invisível */
+}
+
+img:hover~figcaption {
+    color: var(--text-hover);
+    /* Muda a cor da legenda para branco ao passar o mouse na imagem */
+}
+
+figcaption {
+    font-size: 1.1rem;
+    /* Tamanho da fonte da legenda */
+    margin-top: 0.5rem;
+    /* Espaço acima da legenda */
+    letter-spacing: 0.5px;
+    /* Espaçamento entre letras */
+    color: var(--text-secondary);
+    transition: color 0.2s ease;
+    /* Transição suave da cor */
+}
+
+.btn-gerencia {
+    background: transparent;
+    color: var(--button-border);
+    border: 1px solid var(--button-border);
+    border-radius: 12px;
+    padding: 0.5rem 1.5rem;
+    font-size: 1.10rem;
+    margin-top: 35px;
+    font-weight: bolder;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.btn-gerencia:hover {
+    border: 1px solid var(--button-border-hover);
+    background: var(--text-primary);
+    color: var(--bg-primary);
+}
+
+/* Botão de alternância de tema */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: transparent;
+    border: 2px solid var(--button-border);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.theme-toggle:hover {
+    border-color: var(--button-border-hover);
+    transform: scale(1.1);
+}
+
+.theme-toggle:active {
+    transform: scale(0.95);
+}
+
+/* Responsividade para dispositivos móveis */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;
+        /* Reduz o tamanho da fonte do título */
+        margin-bottom: 1.5rem;
+        /* Ajusta o espaço abaixo */
+    }
+
+    section[aria-label="Perfis de usuário"] {
+        max-width: 100%;
+        /* Ocupa toda a largura em telas pequenas */
+        padding: 0 1rem;
+        /* Adiciona padding lateral */
+    }
+
+    ol.profiles {
+        flex-wrap: wrap;
+        /* Permite que os perfis quebrem para a próxima linha */
+        justify-content: center;
+        /* Centraliza os perfis */
+        gap: 0.5rem;
+        /* Reduz o espaço entre perfis */
+    }
+
+    img {
+        width: 120px;
+        /* Reduz a largura da imagem */
+        height: 120px;
+        /* Reduz a altura da imagem */
+    }
+
+    figcaption {
+        font-size: 1rem;
+        /* Reduz o tamanho da fonte da legenda */
+    }
+
+    .btn-gerencia {
+        font-size: 1rem;
+        /* Reduz o tamanho da fonte do botão */
+        padding: 0.4rem 1.2rem;
+        /* Ajusta o padding */
+        margin-top: 20px;
+        /* Reduz a margem superior */
+    }
+}
+
+/* Responsividade para tablets */
+@media (min-width: 769px) and (max-width: 1024px) {
+    h1 {
+        font-size: 2.5rem;
+        /* Ajusta o tamanho da fonte para tablets */
+    }
+
+    ol.profiles {
+        gap: 0.8rem;
+        /* Ajusta o espaço entre perfis */
+    }
+
+    img {
+        width: 150px;
+        /* Ajusta a largura da imagem */
+        height: 150px;
+        /* Ajusta a altura da imagem */
+    }
+}
+
+/* Responsividade para desktops grandes */
+@media (min-width: 1025px) {
+
+    /* Mantém os estilos originais ou ajusta se necessário */
+    section[aria-label="Perfis de usuário"] {
+        max-width: 800px;
+        /* Aumenta a largura máxima para telas grandes */
+    }
+}

@@ -1,0 +1,876 @@
+/* Definição de variáveis globais para cores do tema */
+:root {
+    --netflix-red: #E50914; /* Vermelho padrão Netflix */
+    --dark-bg: #141414;    /* Fundo escuro padrão */
+    --text-color: #ffffff; /* Cor do texto principal */
+}
+
+/* Reset básico de margens e preenchimentos */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Garante que largura/altura incluam padding e bordas */
+}
+
+/* Configurações básicas do corpo da página */
+body {
+    font-family: 'Roboto', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-color);
+    overflow-x: hidden; /* Evita barra de rolagem horizontal */
+}
+
+/* Estilo padrão para links */
+a {
+    text-decoration: none;
+    color: #e5e5e5;
+    transition: color 0.3s; /* Transição suave na mudança de cor */
+}
+
+/* Efeito de hover (passar o mouse) nos links */
+a:hover {
+    color: #b3b3b3;
+}
+
+/* Barra de Navegação (Navbar) */
+.navbar {
+    position: fixed; /* Fixa no topo durante a rolagem */
+    top: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 4%;
+    height: 70px;
+    z-index: 1000; /* Garante que fique sobreposta a outros elementos */
+    background-color: transparent;
+    backdrop-filter: blur(3px); /* Efeito de vidro embaçado */
+}
+
+/* Agrupamentos internos da Navbar */
+.navbar-left,
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Seção de Destaque (Hero) */
+.hero {
+    position: relative;
+    min-height: 85vh;
+    padding: 110px 4% 60px;
+    background-image: url('https://i.pinimg.com/1200x/c7/e5/de/c7e5ded00f85afbff26ad48e3a42c149.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Gradiente de escurecimento sobre a imagem de fundo do Hero */
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(20, 20, 20, 0.3) 0%, rgba(20, 20, 20, 0.95) 90%);
+    pointer-events: none;
+}
+
+/* Overlay sutil para iluminação radial no Hero */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.06), transparent 22%),
+                radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.04), transparent 18%);
+    pointer-events: none;
+}
+
+/* Conteúdo de texto do Hero */
+.hero-content {
+    position: relative;
+    max-width: 640px;
+    z-index: 1;
+}
+
+/* Marca/Selo acima do título */
+.hero-brand {
+    margin-bottom: 18px;
+    font-size: 0.9rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--netflix-red);
+    font-weight: 700;
+}
+
+/* Título principal com tamanho fluido */
+.hero-title {
+    font-size: clamp(3.8rem, 5vw, 5.5rem);
+    line-height: 0.95;
+    letter-spacing: 0.05em;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+}
+
+/* Subtítulo do Hero */
+.hero-subtitle {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 18px;
+    max-width: 700px;
+}
+
+/* Descrição ou sinopse do Hero */
+.hero-description {
+    max-width: 620px;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.88);
+    margin-bottom: 28px;
+}
+
+/* Botões de ação (Assistir/Mais Info) */
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 26px;
+}
+
+/* Estilo geral de botões */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 13px 24px;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+}
+
+/* Efeito de elevação no hover do botão */
+.btn:hover {
+    transform: translateY(-1px);
+}
+
+/* Botão de reprodução (branco) */
+.btn-play {
+    background-color: white;
+    color: black;
+}
+
+/* Botão de informações (cinza translúcido) */
+.btn-info {
+    background-color: rgba(109, 109, 110, 0.7);
+    color: white;
+}
+
+/* Rodapé informativo do Hero */
+.hero-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Texto de status ao vivo */
+.hero-live {
+    font-weight: 500;
+}
+
+/* Selo de classificação etária */
+.hero-age {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.27);
+    padding: 7px 12px;
+    border-radius: 3px;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+/* Ajustes responsivos para tablets */
+@media (max-width: 980px) {
+    .hero {
+        min-height: 75vh;
+        padding-top: 100px;
+    }
+
+    .hero-content {
+        max-width: 90%;
+    }
+}
+
+/* Ajustes responsivos para celulares */
+@media (max-width: 680px) {
+    .navbar {
+        padding: 0 2%;
+    }
+
+    .hero {
+        padding: 110px 2% 40px;
+        min-height: 70vh;
+    }
+
+    .hero-title {
+        font-size: clamp(2.8rem, 9vw, 3.6rem);
+    }
+
+    .hero-subtitle,
+    .hero-description {
+        font-size: 0.95rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Estilo da logo */
+.logo {
+    width: 92px;
+    margin-right: 25px;
+    cursor: pointer;
+}
+
+/* Links principais da Navbar */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    font-size: 13px;
+}
+
+/* Link ativo na navegação */
+.nav-links .active {
+    font-weight: bold;
+    color: white;
+}
+
+/* Estilo para ícones clicáveis */
+.icon {
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* Link para o perfil Kids */
+.kids-link {
+    font-size: 14px;
+}
+
+/* Container de notificações */
+.nav-notification {
+    position: relative;
+    cursor: pointer;
+}
+
+/* Círculo vermelho de notificação */
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -8px;
+    background-color: var(--netflix-red);
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Menu de perfil do usuário */
+.profile-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+/* Imagem quadrada do perfil */
+.profile-icon {
+    width: 32px;
+    border-radius: 4px;
+}
+
+/* Menu suspenso (dropdown) do perfil */
+.profile-dropdown {
+    position: absolute;
+    top: 20px; 
+    right: -20px;
+    background-color: #000;
+    border: 1px solid #333;
+    border-radius: 4px;
+    min-width: 200px;
+    display: none; /* Escondido por padrão */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    list-style: none;
+}
+
+/* Classe para exibir o dropdown (ativada via JS) */
+.profile-dropdown.show{
+    display: block;
+}
+
+/* Links dentro do dropdown do perfil */
+.profile-dropdown a {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    color: #fff;
+    text-decoration: none;
+    gap: 10px;
+}
+
+/* Efeito de hover nos itens do dropdown */
+.profile-item a:hover,
+.profile-item a.active {
+    background-color: #333;
+}
+
+/* Imagem de perfil dentro do dropdown */
+.dropdown-profile-img{ 
+    width: 32px;
+    height: 32px;
+    border-radius: 4px;
+    object-fit: cover;
+}
+
+/* Divisória visual no menu dropdown */
+.divider{
+    height: 1px;
+    background-color: #333;
+    margin: 5px 0;
+}
+
+/* Link de Gerenciar Perfis */
+.manager-profiles{
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 15px;
+    display: block;
+}
+
+/* Hover no link de gerenciamento */
+.manage-profiles:hover {
+    background-color: #333;
+}
+
+/* Container principal que envolve todos os sliders da página */
+.sliders-container {
+    padding: 0 4%;
+    position: relative;
+    z-index: 3;
+    padding-bottom: 100px;
+}
+
+/* Seção individual de categoria (ex: Populares) */
+.slider-section {
+    margin-bottom: 3.5vw;
+    overflow: visible; /* Crucial para não cortar o zoom dos cards */
+
+}
+
+/* Cabeçalho do slider (título e botões de navegação) */
+.slider-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 12px;
+}
+
+/* Estilo do título da categoria */
+.slider-title {
+    font-size: 1.25vw;
+    font-weight: bold;
+    color: #e5e5e5;
+    line-height: 1.25vw;
+}
+
+/* Indicadores de paginação do slider */
+.slider-indicators {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 4px;
+}
+
+/* Estilo individual de cada traço indicador */
+.slider-indicators div {
+    width: 12px;
+    height: 2px;
+    background-color: #4d4d4d;
+}
+
+/* Indicador da página ativa */
+.slider-indicators div.active {
+    background-color: #aaa;
+}
+
+/* Grupo de setas de navegação */
+.slider-nav {
+    display: flex;
+    gap: 8px;
+}
+
+/* Botões circulares de navegação do slider */
+.slider-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.45);
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+/* Efeito de hover no botão do slider */
+.slider-button:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    transform: scale(1.05);
+}
+
+/* Tamanho do ícone dentro do botão do slider */
+.slider-button i {
+    font-size: 0.9rem;
+}
+
+/* Linha horizontal que contém os cards de filmes */
+.movie-row {
+    display: flex; /* Layout flexível horizontal */
+    gap: 8px; /* Espaçamento entre cards */
+    overflow: visible; /* Permite que cards expandidos apareçam */
+    padding: 40px 0 60px 0; /* Padding superior/inferior */
+    scroll-behavior: smooth; /* Rolagem suave */
+    -ms-overflow-style: none; /* Remove scrollbar no Edge */
+    scrollbar-width: none; /* Remove scrollbar no Firefox */
+    transition: transform 0.3s ease; /* Transição suave para rolagem */
+}
+
+/* Container do slider com botões de navegação */
+.slider-container{
+    position: relative; /* Posicionamento relativo para botões absolutos */
+    padding: 0 3%; /* Padding lateral para espaçamento */
+    overflow: visible; /* Permite que os cards expandidos apareçam fora do container */
+}
+
+/* Botões de navegação posicionados absolutamente dentro do container */
+.scroll-button{
+    position: absolute; /* Posicionamento absoluto */
+    top: 50%; /* Centraliza verticalmente */
+    transform: translateY(-50%); /* Ajusta posição vertical */
+    background-color: transparent; /* Fundo totalmente transparente */
+    border: none; /* Remove borda */
+    color: white; /* Cor do texto */
+    font-size: 50px; /* Tamanho da seta */
+    width: 50px; /* Largura */
+    height: 100%; /* Altura */
+    cursor: pointer; /* Cursor de ponteiro */
+    z-index: 100; /* Camada acima dos cards expandidos */
+    opacity: 0; /* Inicialmente invisível */
+    transition: opacity 0.3s; /* Transição de opacidade */
+}
+
+.slider-section:hover .scroll-button{
+    opacity: 1; /* Exibe os botões de navegação ao passar o mouse */
+}
+
+.scroll-button.left {
+    left: 0; /* Posiciona à esquerda */
+}
+
+.scroll-button.right {
+    right: 0; /* Posiciona à direita */
+}
+   
+/* Esconde barra de rolagem no Chrome/Safari */
+.movie-row::-webkit-scrollbar {
+    display: none; /*Remove scrollbar no Webkit */
+}
+
+/* Card individual do filme */
+.movie-card {
+    min-width: 270px;
+    width: 270px;
+    height: 150px;
+    scroll-snap-align: start;
+    background-color: #222;
+    border-radius: 4px;
+    cursor: pointer;
+    /* Transições suaves para escala, bordas e sombras */
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0s, border-radius 0.3s 0s, z-index 0s 0.3s, box-shadow 0.3s 0s;
+    position: relative;
+    z-index: 1;
+    transform-origin: center center;
+}
+
+/* Ajuste de origem para evitar corte nas bordas da tela */
+.movie-card.origin-left {
+    transform-origin: left center;
+}
+
+.movie-card.origin-right {
+    transform-origin: right center;
+}
+
+/* Efeito de Zoom e Elevação ao passar o mouse no card */
+.movie-card:hover {
+    transform: scale(1.6) translateY(-5%);
+    z-index: 100; /* Garante que o card fique sobreposto aos outros */
+    border-radius: 6px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9);
+    /* Delay para iniciar a animação após o usuário parar o mouse */
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.6s, border-radius 0.3s 0.6s, box-shadow 0.3s 0.6s, z-index 0s 0s;
+
+}
+
+/* Imagem de capa do card */
+.movie-card img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+    transition: opacity 0.3s ease, border-radius 0.3s;
+    z-index: 2;
+}
+
+/* Player de vídeo miniatura escondido por padrão */
+.movie-card iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    border-radius: 4px;
+    transition: opacity 0.3s ease, border-radius 0.3s;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Exibição do vídeo quando estiver em reprodução */
+.movie-card iframe.playing {
+    opacity: 1;
+    z-index: 3;
+    border-radius: 6px 6px 0 0; /*Arredonda apenas o topo para alinhar com os detalhes */
+}
+
+/* Ajuste de bordas da imagem quando o card expande */
+.movie-card:hover img {
+    border-radius: 6px 6px 0 0;
+    transition: border-radius 0s 0.6s;
+}
+
+/* Esconde a imagem enquanto o vídeo carrega/toca */
+.movie-card img.playing-video {
+    opacity: 0;
+}
+
+/* Modal de Detalhes que aparece abaixo do card no hover */
+.card-details {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: #181818;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+    padding: 18px 16px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s 0s, visibility 0.3s 0s;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.9);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 20; /* Garante sobreposição acima do overflow */
+    cursor: default;
+    will-change: opacity, visibility; /* Otimização para rendering */
+}
+
+/* Exibe os detalhes no hover do card */
+.movie-card:hover .card-details {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.2s 0.6s, visibility 0s 0.6s;
+}
+
+/* Linha de botões dentro do detalhe do card */
+.details-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Grupos de botões laterais */
+.left-buttons,
+.right-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+/* Botões redondos de ícone nos detalhes */
+.btn-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #2b2b2b;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 14px;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+/* Efeito de hover no botão de ícone */
+.btn-icon:hover {
+    border-color: white;
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Botão de play específico dos detalhes */
+.btn-play-icon {
+    background-color: white;
+    color: black;
+    border: none;
+}
+
+/* Hover no botão de play dos detalhes */
+.btn-play-icon:hover {
+    background-color: #e6e6e6;
+}
+
+/* Ajuste do ícone de play */
+.btn-play-icon i {
+    margin-left: 2px;
+}
+
+/* Texto informativo (match, idade, duração) */
+.details-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* Pontuação de relevância (verde) */
+.match-score {
+    color: #46d369;
+}
+
+/* Selo de classificação etária dentro do card */
+.age-badge {
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: white;
+    padding: 1px 3px;
+    border-radius: 2px;
+    font-family: Arial, sans-serif;
+}
+
+/* Variante de selo vermelho para classificação alta */
+.age-badge.red-accent {
+    background-color: #d32f2f;
+    border: none;
+    font-weight: bold;
+}
+
+/* Selo de resolução (HD, 4K) */
+.resolution {
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 1px 3px;
+    border-radius: 2px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Duração do conteúdo */
+.duration {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Tags de gênero/estilo */
+.details-tags {
+    display: flex;
+    gap: 6px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.9);
+    margin-top: 4px;
+}
+
+/* Adiciona ponto separador entre as tags */
+.details-tags span:not(:last-child)::after {
+    content: "•";
+    color: #666;
+    margin-left: 6px;
+}
+
+/* Selo de Top 10 (canto superior direito) */
+.badge-top10 {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 22px;
+    height: 28px;
+    background-color: var(--netflix-red);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    z-index: 4;
+    border-bottom-left-radius: 2px;
+    box-shadow: -2px 2px 4px rgba(0, 0, 0, 0.5);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+/* Texto 'TOP' do selo */
+.badge-top10 span.top {
+    font-size: 7px;
+    letter-spacing: 0.5px;
+    line-height: 8px;
+}
+
+/* Número da posição no selo */
+.badge-top10 span.number {
+    font-size: 13px;
+    line-height: 13px;
+}
+
+/* Selos informativos na parte inferior do card */
+.badge-bottom {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 2px 4px;
+    font-size: 10px;
+    font-weight: bold;
+    border-radius: 2px;
+    z-index: 4;
+    white-space: nowrap;
+    text-transform: uppercase;
+}
+
+/* Ajuste de posição caso haja barra de progresso */
+.movie-card.has-progress .badge-bottom {
+    bottom: 12px;
+}
+
+/* Selo vermelho inferior */
+.badge-bottom.red {
+    background-color: var(--netflix-red);
+    color: white;
+}
+
+/* Selo branco inferior */
+.badge-bottom.white {
+    background-color: white;
+    color: black;
+}
+
+/* Container da barra de progresso (visto em 'Continuar assistindo') */
+.progress-bar-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-color: rgba(100, 100, 100, 0.7);
+    z-index: 5;
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 4px;
+}
+
+/* Valor preenchido do progresso (em vermelho) */
+.progress-value {
+    height: 100%;
+    background-color: var(--netflix-red);
+    border-bottom-left-radius: 4px;
+}
+
+/* Ajustes responsivos para dispositivos móveis */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none; /* Esconde menu de texto no celular */
+    }
+
+    .movie-card {
+        min-width: 200px;
+        width: 200px;
+        height: 112px;
+    }
+
+    .slider-title {
+        font-size: 4vw;
+        line-height: 4.5vw;
+    }
+}
+
+/* Rodapé do site (Footer) */
+footer {
+    padding: 0 4%;
+    color: #737373;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+/* Centralização do conteúdo do rodapé */
+.footer-content {
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+/* Espaçamento de parágrafos no rodapé */
+.footer-content p {
+    margin-bottom: 30px;
+}
+
+/* Lista de links do rodapé em grid */
+.footer-links {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap: 15px;
+}
+
+/* Cor dos links do rodapé */
+.footer-links a {
+    color: #737373;
+}
+
+/* Sublinhado no hover dos links do rodapé */
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+/* Ajuste para 2 colunas no rodapé em telas menores */
+@media (max-width: 768px) {
+    .footer-links {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
